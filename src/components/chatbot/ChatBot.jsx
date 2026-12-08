@@ -1,5 +1,5 @@
 import React from "react";
-import { Bot, X, SendHorizontal, ChevronDown, Copy, Mic } from "lucide-react";
+import { Bot, X, SendHorizontal, ChevronDown, Copy, Mic, Check } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import logo from "../../assets/logo.png";
@@ -16,6 +16,7 @@ const ChatBot = ({
   handleSend,
   sendQuickMessage,
   copyMessage,
+  copied,
   scrollToBottom,
   showScrollButton,
   isClosing,
@@ -210,7 +211,12 @@ backdrop-blur-md
                             onClick={() => copyMessage(msg.text)}
                             className="transition text-zinc-500 hover:text-white"
                           >
-                            <Copy size={13} />
+                            {copied ? (
+                              <Check size={13} className="text-green-500" />
+                            ) : (
+                              <Copy size={13} />
+                            )}
+                            {/* <Copy size={13} /> */}
                           </button>
                         </div>
                       </div>

@@ -19,6 +19,7 @@ const AIChat = () => {
   const [messages, setMessages] = useState([]);
   const [showMenu, setShowMenu] = useState(false);
   const [autoScroll, setAutoScroll] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   const quickSuggestions = [
     "👕 Men's Wear",
@@ -66,8 +67,17 @@ const AIChat = () => {
     setShowScrollButton(false);
   };
 
+  // const copyMessage = (text) => {
+  //   navigator.clipboard.writeText(text);
+  // };
+
   const copyMessage = (text) => {
     navigator.clipboard.writeText(text);
+    setCopied(true);
+
+    setTimeout(() => {
+      setCopied(false);
+    }, 2000);
   };
 
   const sendQuickMessage = (text) => {
@@ -154,7 +164,7 @@ const AIChat = () => {
 
   return (
     <>
-      {/* <ChatBot
+      <ChatBot
         open={open}
         setOpen={setOpen}
         loading={loading}
@@ -167,6 +177,7 @@ const AIChat = () => {
         handleSend={handleSend}
         sendQuickMessage={sendQuickMessage}
         copyMessage={copyMessage}
+        copied={copied}
         scrollToBottom={scrollToBottom}
         showScrollButton={showScrollButton}
         showMenu={showMenu}
@@ -174,7 +185,7 @@ const AIChat = () => {
         autoScroll={autoScroll}
         navigate={navigate}
         isClosing={isClosing}
-      />{" "} */}
+      />{" "}
     </>
   );
 };
